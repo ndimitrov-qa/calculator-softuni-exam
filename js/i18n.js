@@ -1,5 +1,5 @@
 /**
- * LeadPredictor – translations (English / Bulgarian) and language flags.
+ * LeadPredictor – translations (English / Bulgarian / German) and language flags.
  * Exposed as window.LeadI18n.
  */
 (function (root) {
@@ -32,6 +32,13 @@
     '<rect width="5" height="1" fill="#fff"/>' +
     '<rect y="1" width="5" height="1" fill="#00966e"/>' +
     '<rect y="2" width="5" height="1" fill="#d62612"/>' +
+    '</svg>';
+
+  const FLAG_DE =
+    '<svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+    '<rect width="5" height="1" fill="#000"/>' +
+    '<rect y="1" width="5" height="1" fill="#dd0000"/>' +
+    '<rect y="2" width="5" height="1" fill="#ffce00"/>' +
     '</svg>';
 
   root.LeadI18n = {
@@ -134,6 +141,57 @@
         invalidDate: 'Въведете валидна дата.',
         endBeforeStart: 'Крайната дата не може да е преди началната.',
         tooLong: 'Кампанията може да продължи най-много 120 месеца.',
+      },
+    },
+
+    de: {
+      code: 'de',
+      locale: 'de-DE',
+      flag: FLAG_DE,
+      ui: {
+        language: 'Sprache',
+        currency: 'Währung',
+        campaignStart: 'Kampagnenstart',
+        campaignEnd: 'Kampagnenende',
+        totalRevenue: 'Gesamtumsatz',
+        avgOrderValue: 'Durchschn. Bestellwert',
+        prospects: 'Kontakte',
+        leads: 'Leads',
+        customers: 'Kunden',
+        leadResponseRate: 'Antwortrate der Leads',
+        prospectResponseRate: 'Antwortrate der Kontakte',
+        months: 'Monate',
+        month: 'Monat',
+        settings: 'Kampagneneinstellungen',
+        results: 'Prognose',
+        rates: 'Antwortraten',
+        chartLabel: 'Monatliche Prognose für Kontakte, Leads und Kunden',
+        chartEmpty: 'Korrigieren Sie die markierten Felder, um die monatliche Prognose zu sehen.',
+        datePlaceholder: 'tt-mmm-jjjj',
+        chooseDate: 'Datum auswählen',
+        prevMonth: 'Vorheriger Monat',
+        nextMonth: 'Nächster Monat',
+        prevYear: 'Vorheriges Jahr',
+        nextYear: 'Nächstes Jahr',
+        today: 'Heute',
+      },
+      currencies: {
+        USD: 'US-Dollar',
+        EUR: 'Euro',
+        GBP: 'Britisches Pfund',
+      },
+      monthsShort: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+      monthTitle: (n) => `Monat #${n}`,
+      people: (count, formatted) => `${formatted} ${count === 1 ? 'Person' : 'Personen'}`,
+      errors: {
+        required: 'Dieses Feld ist erforderlich.',
+        notNumber: 'Geben Sie eine gültige Zahl ein.',
+        nonNegative: 'Geben Sie eine Zahl größer oder gleich 0 ein.',
+        positive: 'Geben Sie eine Zahl größer als 0 ein.',
+        tooLarge: 'Die Zahl ist zu groß (max. 1 000 000 000 000).',
+        invalidDate: 'Geben Sie ein gültiges Datum ein.',
+        endBeforeStart: 'Das Enddatum darf nicht vor dem Startdatum liegen.',
+        tooLong: 'Die Kampagne darf höchstens 120 Monate dauern.',
       },
     },
   };
