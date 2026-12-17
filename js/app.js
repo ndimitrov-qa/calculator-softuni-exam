@@ -30,14 +30,20 @@
   const chart = new window.FunnelChart(ui.chart);
   const state = { lang: I18N[ui.language.value] ? ui.language.value : 'en' };
 
-  // Chrome / Edge open the date picker through the (invisible, full-size) indicator;
-  // other browsers get it via showPicker() on click.
-  const nativePickerArea =
-    typeof CSS !== 'undefined' && CSS.supports && CSS.supports('selector(::-webkit-calendar-picker-indicator)');
-
   function dict() {
     return I18N[state.lang] || I18N.en;
   }
+
+  // In-page calendars (js/datepicker.js) instead of the browser's date popup.
+  const pickers = [ui.start, ui.end].map(
+    (input) =>
+      new window.DatePicker({
+        input,
+        button: $(`${input.id}-button`),
+        getLocale: () => dict().locale,
+        getTexts: () => dict().ui,
+      })
+  );
 
   function numberFormat(options) {
     return new Intl.NumberFormat(dict().locale, options);
@@ -127,7 +133,12 @@
   function setFieldError(input, errorKey) {
     const message = errorKey ? dict().errors[errorKey] : '';
     const box = $(`${input.id}-error`);
-    input.setAttribute('aria-invalid', errorKey ? 'true' : 'false');
+    const invalid = errorKey ? 'true' : 'false';
+    input.setAttribute('aria-invalid', invalid);
+    const button = $(`${input.id}-button`);
+    if (button) {
+      button.setAttribute('aria-invalid', invalid);
+    }
     input.closest('.field').classList.toggle('has-error', Boolean(errorKey));
     box.textContent = message;
     box.hidden = !errorKey;
@@ -227,7 +238,10 @@
     setFieldError(ui.aov, aov.error);
     setFieldError(ui.start, dates.errors.start);
     setFieldError(ui.end, dates.errors.end);
-    ui.end.min = Calc.parseISODate(ui.start.value) ? ui.start.value : '';
+    const endMin = Calc.parseISODate(ui.start.value) ? ui.start.value : '';
+    if (ui.end.min !== endMin) {
+      ui.end.min = endMin;
+    }
 
     renderRate(ui.leadRate, leadRate);
     renderRate(ui.prospectRate, prospectRate);
@@ -277,6 +291,7 @@
 
   ui.language.addEventListener('change', () => {
     state.lang = I18N[ui.language.value] ? ui.language.value : 'en';
+    pickers.forEach((picker) => picker.close(false));
     applyLanguage();
   });
 
@@ -289,15 +304,6 @@
     };
     input.addEventListener('input', onDateChange);
     input.addEventListener('change', onDateChange);
-    if (!nativePickerArea) {
-      input.addEventListener('click', () => {
-        try {
-          input.showPicker();
-        } catch (error) {
-          /* picker not supported – typing still works */
-        }
-      });
-    }
   });
 
   [ui.revenue, ui.aov].forEach((input) => {
