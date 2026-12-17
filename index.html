@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LeadPredictor – how many prospects, leads and customers you need to reach your revenue target.">
+  <title>LeadPredictor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='7' fill='%23c5ccd8'/%3E%3Crect x='6.2' y='8.5' width='23.6' height='6' rx='1' fill='%23526175'/%3E%3Cpath d='M8.2 16.4h19.6L22.2 24v5.8L14 32.2V24z' fill='%23526175'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============ Sidebar: logo + campaign settings ============ -->
+    <aside class="sidebar">
+      <h1 class="logo">
+        <svg class="logo-icon" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+          <rect width="36" height="36" rx="7" fill="#c5ccd8"/>
+          <rect x="6.2" y="8.5" width="23.6" height="6" rx="1" fill="#526175"/>
+          <path d="M8.2 16.4h19.6L22.2 24v5.8L14 32.2V24z" fill="#526175"/>
+        </svg>
+        <span class="logo-text"><span class="logo-lead">Lead</span><span class="logo-predictor">Predictor</span></span>
+      </h1>
+
+      <form class="panel settings" id="settings" novalidate autocomplete="off" data-i18n-label="settings" aria-label="Campaign settings">
+
+        <div class="field">
+          <label class="field-label" for="language" data-i18n="language">Language</label>
+          <div class="control control--flag">
+            <span class="flag" id="language-flag" aria-hidden="true"></span>
+            <select class="select" id="language" name="language" data-testid="language">
+              <option value="en" selected>English</option>
+              <option value="bg">Български</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M10.53 3.47a.75.75 0 0 0-1.06 0L6.22 6.72a.75.75 0 0 0 1.06 1.06L10 5.06l2.72 2.72a.75.75 0 1 0 1.06-1.06l-3.25-3.25Zm-4.31 9.81 3.25 3.25a.75.75 0 0 0 1.06 0l3.25-3.25a.75.75 0 1 0-1.06-1.06L10 14.94l-2.72-2.72a.75.75 0 0 0-1.06 1.06Z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="currency" data-i18n="currency">Currency</label>
+          <div class="control">
+            <select class="select" id="currency" name="currency" data-testid="currency">
+              <option value="USD" selected>$ US Dollar</option>
+              <option value="EUR">€ Euro</option>
+              <option value="GBP">£ British Pound</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M10.53 3.47a.75.75 0 0 0-1.06 0L6.22 6.72a.75.75 0 0 0 1.06 1.06L10 5.06l2.72 2.72a.75.75 0 1 0 1.06-1.06l-3.25-3.25Zm-4.31 9.81 3.25 3.25a.75.75 0 0 0 1.06 0l3.25-3.25a.75.75 0 1 0-1.06-1.06L10 14.94l-2.72-2.72a.75.75 0 0 0-1.06 1.06Z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="field field--date">
+          <label class="field-label" for="campaign-start" data-i18n="campaignStart">Campaign Start</label>
+          <div class="control">
+            <input class="input input--date" type="date" id="campaign-start" name="campaignStart" value="2026-05-08" required aria-describedby="campaign-start-error" data-testid="campaign-start">
+            <span class="date-display" aria-hidden="true" data-testid="campaign-start-display">08-May-2026</span>
+            <svg class="date-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false">
+              <path d="M3.5 .6v2.2M8.5 .6v2.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="1.15" y="1.85" width="9.7" height="9.5" rx="1.3" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M1.15 3.2c0-.75.6-1.35 1.35-1.35h7c.75 0 1.35.6 1.35 1.35v1.7H1.15z" fill="currentColor"/>
+            </svg>
+          </div>
+          <p class="field-error" id="campaign-start-error" hidden></p>
+        </div>
+
+        <div class="field field--date">
+          <label class="field-label" for="campaign-end" data-i18n="campaignEnd">Campaign End</label>
+          <div class="control">
+            <input class="input input--date" type="date" id="campaign-end" name="campaignEnd" value="2026-11-04" min="2026-05-08" required aria-describedby="campaign-end-error" data-testid="campaign-end">
+            <span class="date-display" aria-hidden="true" data-testid="campaign-end-display">04-Nov-2026</span>
+            <svg class="date-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false">
+              <path d="M3.5 .6v2.2M8.5 .6v2.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <rect x="1.15" y="1.85" width="9.7" height="9.5" rx="1.3" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M1.15 3.2c0-.75.6-1.35 1.35-1.35h7c.75 0 1.35.6 1.35 1.35v1.7H1.15z" fill="currentColor"/>
+            </svg>
+          </div>
+          <p class="field-error" id="campaign-end-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="total-revenue" data-i18n="totalRevenue">Total Revenue</label>
+          <div class="control">
+            <span class="money-symbol" data-currency-symbol aria-hidden="true">$</span>
+            <input class="input input--money" type="number" id="total-revenue" name="totalRevenue" value="10000" min="0" max="1000000000000" step="any" inputmode="decimal" required aria-describedby="total-revenue-error" data-testid="total-revenue">
+          </div>
+          <p class="field-error" id="total-revenue-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="avg-order-value" data-i18n="avgOrderValue">Avg. Order Value</label>
+          <div class="control">
+            <span class="money-symbol" data-currency-symbol aria-hidden="true">$</span>
+            <input class="input input--money" type="number" id="avg-order-value" name="avgOrderValue" value="1000" min="0" max="1000000000000" step="any" inputmode="decimal" required aria-describedby="avg-order-value-error" data-testid="avg-order-value">
+          </div>
+          <p class="field-error" id="avg-order-value-error" hidden></p>
+        </div>
+
+      </form>
+    </aside>
+
+    <!-- ============ Main: chart + result cards, response rates ============ -->
+    <main class="main">
+
+      <section class="panel results" data-i18n-label="results" aria-label="Forecast">
+        <div class="chart" id="funnel-chart" role="figure" data-i18n-label="chartLabel" aria-label="Monthly forecast of prospects, leads and customers" data-testid="funnel-chart"></div>
+
+        <div class="cards" aria-live="polite">
+          <article class="card card--prospects" data-testid="card-prospects">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M19.5 21a3 3 0 0 0 3-3v-4.5a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3V18a3 3 0 0 0 3 3h15ZM1.5 10.146V6a3 3 0 0 1 3-3h5.379a2.25 2.25 0 0 1 1.59.659l2.122 2.121c.14.141.331.22.53.22H19.5a3 3 0 0 1 3 3v1.146A4.483 4.483 0 0 0 19.5 9h-15a4.483 4.483 0 0 0-3 1.146Z"/></svg>
+              </span>
+              <h2 class="card-title" id="prospects-title" data-i18n="prospects">Prospects</h2>
+              <span class="card-pct" id="prospects-pct" data-testid="prospects-percent">100%</span>
+            </div>
+            <p class="card-value" id="prospects-value" data-testid="prospects-value">125</p>
+            <div class="progress" role="progressbar" aria-labelledby="prospects-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <div class="progress-fill" id="prospects-bar"></div>
+            </div>
+          </article>
+
+          <article class="card card--leads" data-testid="card-leads">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"/></svg>
+              </span>
+              <h2 class="card-title" id="leads-title" data-i18n="leads">Leads</h2>
+              <span class="card-pct" id="leads-pct" data-testid="leads-percent">20%</span>
+            </div>
+            <p class="card-value" id="leads-value" data-testid="leads-value">25</p>
+            <div class="progress" role="progressbar" aria-labelledby="leads-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+              <div class="progress-fill" id="leads-bar"></div>
+            </div>
+          </article>
+
+          <article class="card card--customers" data-testid="card-customers">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.166 2.621v.858c-1.035.148-2.059.33-3.071.543a.75.75 0 0 0-.584.859 6.753 6.753 0 0 0 6.138 5.6 6.73 6.73 0 0 0 2.743 1.346A6.707 6.707 0 0 1 9.279 15H8.54c-1.036 0-1.875.84-1.875 1.875V19.5h-.75a2.25 2.25 0 0 0-2.25 2.25c0 .414.336.75.75.75h15a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-2.25-2.25h-.75v-2.625c0-1.036-.84-1.875-1.875-1.875h-.739a6.706 6.706 0 0 1-1.112-3.173 6.73 6.73 0 0 0 2.743-1.347 6.753 6.753 0 0 0 6.139-5.6.75.75 0 0 0-.585-.858 47.077 47.077 0 0 0-3.07-.543V2.62a.75.75 0 0 0-.658-.744 49.798 49.798 0 0 0-6.093-.377c-2.063 0-4.096.128-6.093.377a.75.75 0 0 0-.657.744Zm0 2.629c0 1.196.312 2.32.857 3.294A5.266 5.266 0 0 1 3.16 5.337a45.6 45.6 0 0 1 2.006-.343v.256Zm13.5 0v-.256c.674.1 1.343.214 2.006.343a5.265 5.265 0 0 1-2.863 3.207 6.72 6.72 0 0 0 .857-3.294Z"/></svg>
+              </span>
+              <h2 class="card-title" id="customers-title" data-i18n="customers">Customers</h2>
+              <span class="card-pct" id="customers-pct" data-testid="customers-percent">8%</span>
+            </div>
+            <p class="card-value" id="customers-value" data-testid="customers-value">10</p>
+            <div class="progress" role="progressbar" aria-labelledby="customers-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8">
+              <div class="progress-fill" id="customers-bar"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel rates" data-i18n-label="rates" aria-label="Response rates">
+        <div class="rate">
+          <label class="rate-label" for="lead-rate" data-i18n="leadResponseRate">Lead Response Rate</label>
+          <div class="rate-control">
+            <div class="slider">
+              <div class="slider-track"><div class="slider-fill"></div></div>
+              <input class="slider-input" type="range" id="lead-rate" name="leadResponseRate" min="1" max="100" step="1" value="40" data-testid="lead-rate">
+            </div>
+            <output class="rate-value" id="lead-rate-value" for="lead-rate" data-testid="lead-rate-value">40.00%</output>
+          </div>
+        </div>
+
+        <div class="rate">
+          <label class="rate-label" for="prospect-rate" data-i18n="prospectResponseRate">Prospect Response Rate</label>
+          <div class="rate-control">
+            <div class="slider">
+              <div class="slider-track"><div class="slider-fill"></div></div>
+              <input class="slider-input" type="range" id="prospect-rate" name="prospectResponseRate" min="1" max="100" step="1" value="20" data-testid="prospect-rate">
+            </div>
+            <output class="rate-value" id="prospect-rate-value" for="prospect-rate" data-testid="prospect-rate-value">20.00%</output>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
