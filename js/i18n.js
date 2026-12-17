@@ -1,0 +1,128 @@
+/**
+ * LeadPredictor – translations (English / Bulgarian) and language flags.
+ * Exposed as window.LeadI18n.
+ */
+(function (root) {
+  'use strict';
+
+  /** Tiny dots for the 50 stars of the US flag (9 rows of 6 / 5). */
+  function usStars() {
+    let d = '';
+    for (let row = 0; row < 9; row += 1) {
+      const count = row % 2 === 0 ? 6 : 5;
+      for (let col = 0; col < count; col += 1) {
+        const x = 0.633 * (row % 2 === 0 ? 2 * col + 1 : 2 * col + 2);
+        const y = 0.538 * (row + 1);
+        d += `M${(x - 0.16).toFixed(3)} ${(y - 0.16).toFixed(3)}h.32v.32h-.32z`;
+      }
+    }
+    return d;
+  }
+
+  const FLAG_US =
+    '<svg viewBox="0 0 19 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+    '<rect width="19" height="10" fill="#b22234"/>' +
+    '<path d="M0 1.154h19M0 2.692h19M0 4.231h19M0 5.769h19M0 7.308h19M0 8.846h19" stroke="#fff" stroke-width=".769"/>' +
+    '<rect width="7.6" height="5.385" fill="#3c3b6e"/>' +
+    `<path d="${usStars()}" fill="#fff"/>` +
+    '</svg>';
+
+  const FLAG_BG =
+    '<svg viewBox="0 0 5 3" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+    '<rect width="5" height="1" fill="#fff"/>' +
+    '<rect y="1" width="5" height="1" fill="#00966e"/>' +
+    '<rect y="2" width="5" height="1" fill="#d62612"/>' +
+    '</svg>';
+
+  root.LeadI18n = {
+    en: {
+      code: 'en',
+      locale: 'en-US',
+      flag: FLAG_US,
+      ui: {
+        language: 'Language',
+        currency: 'Currency',
+        campaignStart: 'Campaign Start',
+        campaignEnd: 'Campaign End',
+        totalRevenue: 'Total Revenue',
+        avgOrderValue: 'Avg. Order Value',
+        prospects: 'Prospects',
+        leads: 'Leads',
+        customers: 'Customers',
+        leadResponseRate: 'Lead Response Rate',
+        prospectResponseRate: 'Prospect Response Rate',
+        months: 'Months',
+        month: 'Month',
+        settings: 'Campaign settings',
+        results: 'Forecast',
+        rates: 'Response rates',
+        chartLabel: 'Monthly forecast of prospects, leads and customers',
+        chartEmpty: 'Correct the highlighted fields to see the monthly forecast.',
+        datePlaceholder: 'dd-mmm-yyyy',
+      },
+      currencies: {
+        USD: 'US Dollar',
+        EUR: 'Euro',
+        GBP: 'British Pound',
+      },
+      monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      monthTitle: (n) => `Month #${n}`,
+      people: (count, formatted) => `${formatted} ${count === 1 ? 'person' : 'people'}`,
+      errors: {
+        required: 'This field is required.',
+        notNumber: 'Enter a valid number.',
+        nonNegative: 'Enter a number of 0 or more.',
+        positive: 'Enter a number greater than 0.',
+        tooLarge: 'The number is too large (max 1 000 000 000 000).',
+        invalidDate: 'Enter a valid date.',
+        endBeforeStart: 'The end date cannot be before the start date.',
+        tooLong: 'The campaign can last at most 120 months.',
+      },
+    },
+
+    bg: {
+      code: 'bg',
+      locale: 'bg-BG',
+      flag: FLAG_BG,
+      ui: {
+        language: 'Език',
+        currency: 'Валута',
+        campaignStart: 'Начало на кампанията',
+        campaignEnd: 'Край на кампанията',
+        totalRevenue: 'Общ оборот',
+        avgOrderValue: 'Средна стойност на поръчка',
+        prospects: 'Контакти',
+        leads: 'Потенциални клиенти',
+        customers: 'Клиенти',
+        leadResponseRate: 'Процент на отговорите от потенциални клиенти',
+        prospectResponseRate: 'Процент на отговорите от контакти',
+        months: 'Месеци',
+        month: 'Месец',
+        settings: 'Настройки на кампанията',
+        results: 'Прогноза',
+        rates: 'Проценти на отговорите',
+        chartLabel: 'Месечна прогноза за контакти, потенциални клиенти и клиенти',
+        chartEmpty: 'Поправете маркираните полета, за да видите месечната прогноза.',
+        datePlaceholder: 'дд-ммм-гггг',
+      },
+      currencies: {
+        USD: 'Щатски долар',
+        EUR: 'Евро',
+        GBP: 'Британска лира',
+      },
+      monthsShort: ['яну', 'фев', 'мар', 'апр', 'май', 'юни', 'юли', 'авг', 'сеп', 'окт', 'ное', 'дек'],
+      monthTitle: (n) => `Месец #${n}`,
+      people: (count, formatted) => `${formatted} ${count === 1 ? 'човек' : 'души'}`,
+      errors: {
+        required: 'Полето е задължително.',
+        notNumber: 'Въведете валидно число.',
+        nonNegative: 'Въведете число, по-голямо или равно на 0.',
+        positive: 'Въведете число, по-голямо от 0.',
+        tooLarge: 'Числото е твърде голямо (макс. 1 000 000 000 000).',
+        invalidDate: 'Въведете валидна дата.',
+        endBeforeStart: 'Крайната дата не може да е преди началната.',
+        tooLong: 'Кампанията може да продължи най-много 120 месеца.',
+      },
+    },
+  };
+})(window);

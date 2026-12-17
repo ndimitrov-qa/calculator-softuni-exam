@@ -1,0 +1,9 @@
+{
+  "name": "lead-predictor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LeadPredictor – how many prospects, leads and customers are needed to reach a revenue target",
+  "scripts": {
+    "test": "node --test"
+  }
+}
