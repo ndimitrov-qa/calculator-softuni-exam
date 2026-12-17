@@ -82,13 +82,11 @@
   /* ---------- reading + validation ---------- */
 
   function readAmount(input, allowZero) {
-    if (input.validity.badInput) {
-      return { error: 'notNumber' };
-    }
     if (input.value.trim() === '') {
       return { error: 'required' };
     }
-    const value = input.valueAsNumber;
+    // Text field + own parser: accepts "10 000", "1234,5" (Bulgarian) and "1234.5".
+    const value = Calc.parseAmount(input.value);
     if (!Number.isFinite(value)) {
       return { error: 'notNumber' };
     }
@@ -308,12 +306,21 @@
 
   [ui.revenue, ui.aov].forEach((input) => {
     input.addEventListener('input', update);
-    // Do not let the mouse wheel silently change a focused amount.
-    input.addEventListener('wheel', () => {
-      if (document.activeElement === input) {
-        input.blur();
+    // ↑ / ↓ change the amount by 1 (Shift: by 100), like a number field.
+    input.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') {
+        return;
       }
-    }, { passive: true });
+      const current = Calc.parseAmount(input.value);
+      if (Number.isNaN(current) && input.value.trim() !== '') {
+        return;
+      }
+      event.preventDefault();
+      const step = (event.shiftKey ? 100 : 1) * (event.key === 'ArrowUp' ? 1 : -1);
+      const next = Math.min(MAX_AMOUNT, Math.max(0, (Number.isNaN(current) ? 0 : current) + step));
+      input.value = String(Number(next.toFixed(2)));
+      update();
+    });
   });
 
   [ui.leadRate, ui.prospectRate].forEach((input) => input.addEventListener('input', update));

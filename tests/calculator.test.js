@@ -89,3 +89,27 @@ test('monthly breakdown is cumulative and matches the screenshot tooltip (month 
   assert.deepEqual(rows[0], { month: 1, prospects: 21, leads: 4, customers: 2 });
   assert.deepEqual(rows[5], { month: 6, prospects: 125, leads: 25, customers: 10 });
 });
+
+test('parseAmount reads plain, English and Bulgarian number formats', () => {
+  const cases = {
+    '10000': 10000, ' 25000 ': 25000, '10 000': 10000, '1 000 000': 1000000,
+    '1234.5': 1234.5, '1234,5': 1234.5, '0,125': 0.125, '.5': 0.5, '12.': 12,
+    '1,234.50': 1234.5, '1.234,50': 1234.5, '1,000,000': 1000000, '1.000.000': 1000000,
+    '10.000': 10000, '1,500': 1500, '-5': -5, '0': 0,
+  };
+  for (const [text, expected] of Object.entries(cases)) {
+    assert.equal(Calc.parseAmount(text), expected, JSON.stringify(text));
+  }
+});
+
+test('parseAmount rejects text that is not a number', () => {
+  for (const text of ['', '   ', 'abc', '12a', '1e5', '--5', '5-', '1,2.3,4', ',', '.', null, undefined]) {
+    assert.ok(Number.isNaN(Calc.parseAmount(text)), JSON.stringify(text));
+  }
+});
+
+test('typed amounts other than the defaults give the expected funnel', () => {
+  assert.deepEqual(funnel(Calc.parseAmount('25000'), Calc.parseAmount('1000'), 40, 20), { customers: 25, leads: 63, prospects: 315 });
+  assert.deepEqual(funnel(Calc.parseAmount('25 000'), Calc.parseAmount('250'), 40, 20), { customers: 100, leads: 250, prospects: 1250 });
+  assert.deepEqual(funnel(Calc.parseAmount('5000,50'), Calc.parseAmount('99,99'), 40, 20), { customers: 51, leads: 128, prospects: 640 });
+});
