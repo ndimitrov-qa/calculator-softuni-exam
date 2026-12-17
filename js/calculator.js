@@ -87,6 +87,43 @@
     };
   }
 
+  /**
+   * Reads an amount the way people type it, in English or Bulgarian:
+   *   "10000", "10 000", "1,234.50", "1.234,50", "1234,5", "1234.5", "-5"
+   * - spaces (also non-breaking) are thousands separators;
+   * - when both "," and "." appear, the last one is the decimal mark;
+   * - a single "," or "." is the decimal mark (Bulgarian "12,5" = 12.5),
+   *   unless it repeats ("1,000,000" / "1.000.000") or is followed by exactly
+   *   three digits ("10.000" / "1,500"): those are thousands.
+   * Returns NaN for anything that is not a plain number (letters, "1e5", "").
+   */
+  function parseAmount(text) {
+    let s = String(text == null ? '' : text).replace(/[\s  ]/g, '');
+    if (!/^-?[\d.,]+$/.test(s)) {
+      return NaN;
+    }
+    const sign = s.startsWith('-') ? -1 : 1;
+    s = s.replace('-', '');
+    const lastComma = s.lastIndexOf(',');
+    const lastDot = s.lastIndexOf('.');
+    if (lastComma >= 0 && lastDot >= 0) {
+      const decimal = lastComma > lastDot ? ',' : '.';
+      const thousands = decimal === ',' ? '.' : ',';
+      s = s.split(thousands).join('').replace(decimal, '.');
+    } else if (lastComma >= 0 || lastDot >= 0) {
+      const mark = lastComma >= 0 ? ',' : '.';
+      const parts = s.split(mark);
+      // "10.000" / "1,500": one mark + exactly three digits after a 1–3 digit
+      // group reads as a thousands separator (money rarely has 3 decimals).
+      const thousandsGroup = parts.length === 2 && /^[1-9]\d{0,2}$/.test(parts[0]) && /^\d{3}$/.test(parts[1]);
+      s = parts.length > 2 || thousandsGroup ? parts.join('') : s.replace(mark, '.');
+    }
+    if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) {
+      return NaN;
+    }
+    return sign * Number(s);
+  }
+
   /** "2026-05-08" -> local Date at midnight, or null for anything that is not a real calendar date. */
   function parseISODate(text) {
     const match = /^(\d{4,6})-(\d{2})-(\d{2})$/.exec(String(text == null ? '' : text));
@@ -143,6 +180,7 @@
     ceilWhole,
     calculateFunnel,
     funnelShares,
+    parseAmount,
     parseISODate,
     countCampaignMonths,
     monthlyBreakdown,
