@@ -267,28 +267,34 @@ input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
 }
 
-/* Date inputs keep the native picker but show the date as DD-Mon-YYYY. */
+/*
+ * Dates: the hidden <input type="date"> holds the value; the visible field is a
+ * button that opens the calendar from js/datepicker.js (the native popup closes
+ * at once inside embedded previews such as VS Code's).
+ */
+.date-value {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .input--date {
   position: relative;
-  color: transparent;
-  caret-color: transparent;
+  text-align: left;
   cursor: pointer;
   user-select: none;
 }
 
-.input--date::-webkit-datetime-edit {
-  opacity: 0;
-}
-
-.input--date::-webkit-calendar-picker-indicator {
-  position: absolute;
-  inset: 0;
-  width: auto;
-  height: auto;
-  margin: 0;
-  padding: 0;
-  opacity: 0;
-  cursor: pointer;
+.input--date[aria-expanded="true"] {
+  border-color: var(--field-border-focus);
+  box-shadow: var(--focus-ring);
 }
 
 .date-display {
@@ -314,6 +320,150 @@ input[type="number"]::-webkit-outer-spin-button {
   margin-top: -6px;
   color: #f1f5f9;
   pointer-events: none;
+}
+
+/* calendar popup */
+.calendar {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  width: 100%;
+  min-width: 242px;
+  padding: 10px;
+  color: var(--text);
+  background: #1e293b;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 10px;
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.55);
+}
+
+.calendar[hidden] {
+  display: none;
+}
+
+.calendar--up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.calendar-title {
+  flex: 1;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.calendar button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.calendar-nav {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--text-muted);
+  border-radius: 6px;
+}
+
+.calendar-nav svg {
+  width: 16px;
+  height: 16px;
+}
+
+.calendar-nav:hover,
+.calendar-nav:focus-visible {
+  color: var(--text-strong);
+  background: rgba(148, 163, 184, 0.16);
+  outline: none;
+}
+
+.calendar-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.calendar-weekday {
+  padding: 4px 0;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.calendar-grid td {
+  padding: 1px;
+  text-align: center;
+}
+
+.calendar-day {
+  width: 100%;
+  height: 30px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+.calendar-day:hover {
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.calendar-day:focus-visible {
+  outline: 2px solid rgba(203, 213, 225, 0.7);
+  outline-offset: -2px;
+}
+
+.calendar-day.is-outside {
+  color: var(--text-dim);
+}
+
+.calendar-day.is-today {
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.55);
+}
+
+.calendar-day.is-selected {
+  color: #0f172a;
+  font-weight: 700;
+  background: #cbd5e1;
+}
+
+.calendar-day:disabled {
+  color: rgba(148, 163, 184, 0.3);
+  background: none;
+  cursor: not-allowed;
+}
+
+.calendar-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.calendar-today {
+  padding: 4px 8px;
+  color: var(--text-label);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.calendar-today:hover,
+.calendar-today:focus-visible {
+  background: rgba(148, 163, 184, 0.16);
+  outline: none;
 }
 
 /* validation */
